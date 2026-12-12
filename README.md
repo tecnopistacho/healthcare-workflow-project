@@ -1,8 +1,8 @@
 # Healthcare workflow project
 
-This project is a learning portfolio project for building a small healthcare workflow application with synthetic data only.
+The purpose of this project is learning to building a small healthcare workflow application with synthetic data only. Synthetic data is made-up data, so it doesn't use real people's information. It can be made up by algorithms, simulations or AI models.
 
-The goal is to practise the foundations of:
+I will practice:
 
 - React and TypeScript
 - Node.js and TypeScript for the backend
@@ -11,13 +11,11 @@ The goal is to practise the foundations of:
 - Git and GitHub
 - end-to-end testing with Playwright or Cypress
 
-The first version will use Node.js for the backend so that the project can focus on concepts rather than switching between languages. A Java/Spring Boot backend can be added later as a separate learning exercise.
+For the backend I will use Node.js first and later on might add Java/Spring Boot.
 
 ## Project idea
 
-Build a small appointment and patient check-in workflow for a healthcare clinic. The application should help a patient check in and help a healthcare professional see the queue and document the visit.
-
-The application must use fictional data. It must not store real patient information.
+The application helps patients to check in and healthcare professionals to see the queue and document the visit.
 
 ## Initial scope
 
