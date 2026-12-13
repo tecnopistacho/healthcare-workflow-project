@@ -51,11 +51,9 @@ function App() {
           </section>
         ) : null}
         <p>Status: {isCheckedIn ? 'Checked In' : 'Not Checked In'}</p>
-        <p>Patient ID: {patientId}</p>
         <p>Date: {date}</p>
         <p>Time: {time}</p>
         <p>Location: {location}</p>
-        <p>Purpose: {purpose}</p>
       </section>
 
       <div className="ticks"></div>
