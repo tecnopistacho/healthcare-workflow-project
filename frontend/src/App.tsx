@@ -7,6 +7,13 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(0)
   const [isCheckedIn, setIsCheckedIn] = useState(false)
+  const patientId = 'PAT-001'
+  const date = '15.12.2026'
+  const time = '10:30'
+  const location = 'Hospital X'
+  const purpose = 'Consultation'
+  const waitingArea = 'Waiting Room 1'
+  const queueTicket = 'Q-001'
 
   return (
     <>
@@ -32,10 +39,23 @@ function App() {
         <button
           type="button"
           className="check-in"
-          onClick={() => setIsCheckedIn((isCheckedIn) => !isCheckedIn)}
-        >{isCheckedIn ? 'Undo Check In' : 'Check In'}
+          onClick={() => setIsCheckedIn((current) => !current)}
+        >
+          {isCheckedIn ? 'Undo Check In' : 'Check In'}
         </button>
+        {isCheckedIn ? (
+          <section>
+            <h2>Check-In Successful</h2>
+            <p>Queue Ticket: {queueTicket}</p>
+            <p>Please wait in {waitingArea}</p>
+          </section>
+        ) : null}
         <p>Status: {isCheckedIn ? 'Checked In' : 'Not Checked In'}</p>
+        <p>Patient ID: {patientId}</p>
+        <p>Date: {date}</p>
+        <p>Time: {time}</p>
+        <p>Location: {location}</p>
+        <p>Purpose: {purpose}</p>
       </section>
 
       <div className="ticks"></div>
