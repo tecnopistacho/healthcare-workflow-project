@@ -8,6 +8,26 @@ function App() {
   const [count, setCount] = useState(0)
   const [isCheckedIn, setIsCheckedIn] = useState(false)
 
+
+
+  type Appointment = {
+    date: string
+    time: string
+    location: string,
+    purpose: string,
+    waitingArea: string,
+    queueTicket: string
+  }
+
+  const appointment: Appointment = {
+    date: '15.06.2024',
+    time: '10:30',
+    location: 'Hospital',
+    purpose: 'Consultation',
+    waitingArea: 'Waiting Room 1',
+    queueTicket: 'Q-001'
+  }
+
   return (
     <>
       <section id="center">
@@ -32,10 +52,21 @@ function App() {
         <button
           type="button"
           className="check-in"
-          onClick={() => setIsCheckedIn((isCheckedIn) => !isCheckedIn)}
-        >{isCheckedIn ? 'Undo Check In' : 'Check In'}
+          onClick={() => setIsCheckedIn((current) => !current)}
+        >
+          {isCheckedIn ? 'Undo Check In' : 'Check In'}
         </button>
+        {isCheckedIn ? (
+          <section>
+            <h2>Check-In Successful</h2>
+            <p>Queue Ticket: {appointment.queueTicket}</p>
+            <p>Please wait in {appointment.waitingArea}</p>
+          </section>
+        ) : null}
         <p>Status: {isCheckedIn ? 'Checked In' : 'Not Checked In'}</p>
+        <p>Date: {appointment.date}</p>
+        <p>Time: {appointment.time}</p>
+        <p>Location: {appointment.location}</p>
       </section>
 
       <div className="ticks"></div>
