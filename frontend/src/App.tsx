@@ -7,13 +7,26 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(0)
   const [isCheckedIn, setIsCheckedIn] = useState(false)
-  const patientId = 'PAT-001'
-  const date = '15.12.2026'
-  const time = '10:30'
-  const location = 'Hospital X'
-  const purpose = 'Consultation'
-  const waitingArea = 'Waiting Room 1'
-  const queueTicket = 'Q-001'
+
+
+
+  type Appointment = {
+    date: string
+    time: string
+    location: string,
+    purpose: string,
+    waitingArea: string,
+    queueTicket: string
+  }
+
+  const appointment: Appointment = {
+    date: '15.06.2024',
+    time: '10:30',
+    location: 'Hospital',
+    purpose: 'Consultation',
+    waitingArea: 'Waiting Room 1',
+    queueTicket: 'Q-001'
+  }
 
   return (
     <>
@@ -46,14 +59,14 @@ function App() {
         {isCheckedIn ? (
           <section>
             <h2>Check-In Successful</h2>
-            <p>Queue Ticket: {queueTicket}</p>
-            <p>Please wait in {waitingArea}</p>
+            <p>Queue Ticket: {appointment.queueTicket}</p>
+            <p>Please wait in {appointment.waitingArea}</p>
           </section>
         ) : null}
         <p>Status: {isCheckedIn ? 'Checked In' : 'Not Checked In'}</p>
-        <p>Date: {date}</p>
-        <p>Time: {time}</p>
-        <p>Location: {location}</p>
+        <p>Date: {appointment.date}</p>
+        <p>Time: {appointment.time}</p>
+        <p>Location: {appointment.location}</p>
       </section>
 
       <div className="ticks"></div>
